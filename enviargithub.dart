@@ -4,7 +4,7 @@ void main() async {
   print('--- Agente Interactivo para GitHub ---');
 
   // 1. Preguntar por el link del repositorio
-  stdout.write('Introduce el link del nuevo repositorio (ej. https://github.com/usuario/repo.git): ');
+  stdout.write('Introduce el link del nuevo repositorio (https://github.com/JesusCampoya0452/Ejemplo-crud-Lavanderia-6j-abril-2026.git): ');
   String? repoLink = stdin.readLineSync();
   if (repoLink == null || repoLink.isEmpty) {
     print('Error: El link del repositorio no puede estar vacío.');
