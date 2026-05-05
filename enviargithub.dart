@@ -36,7 +36,15 @@ void main() async {
     }
 
     await runCommand('git', ['add', '.']);
-    await runCommand('git', ['commit', '-m', commitMessage]);
+    
+    // Verificar si hay cambios pendientes para commit
+    final status = await Process.run('git', ['status', '--porcelain']);
+    if (status.stdout.toString().trim().isNotEmpty) {
+      await runCommand('git', ['commit', '-m', commitMessage]);
+    } else {
+      print('Aviso: No hay cambios nuevos para realizar un commit.');
+    }
+
     await runCommand('git', ['branch', '-M', branchName]);
 
     // Intentar agregar el remote (puede fallar si ya existe)
